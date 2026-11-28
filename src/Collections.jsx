@@ -1,14 +1,21 @@
 import React,{useState} from 'react'
 import {Link} from 'react-router-dom'
 import {locale} from './language'
-import covers from './collectionCovers.json'
 import './collections.css'
 import AtlasImage from './AtlasImage'
 export const label=(tr,en)=>locale==='tr-TR'?tr:en
 export const collections={
  playercards:label('Oyuncu kartları','Player cards'),buddies:label('Silah uğurları','Gun buddies'),sprays:label('Spreyler','Sprays'),bundles:label('Paketler','Bundles'),competitivetiers:label('Rekabetçi kademeler','Competitive tiers')
 }
-export function CollectionLinks(){return <section className="collection-links"><h2>{label('Koleksiyonlar','Collections')}</h2><div>{Object.entries(collections).map(([key,name])=><Link className={'collection-cover '+key} key={key} to={'/'+key}><AtlasImage src={covers[key]} loading="lazy" alt=""/><strong>{name}</strong><span aria-hidden="true">↗</span></Link>)}</div></section>}
+const coverOrder=['playercards','bundles','buddies','sprays','competitivetiers']
+export function CollectionLinks(){
+ return <section className="collection-links exhibition"><h2>{label('Koleksiyonlar','Collections')}<em>.</em></h2><div className="exhibits">
+  {coverOrder.map(key=><Link className={'exhibit '+key} key={key} to={'/'+key}>
+   <div className="exhibit-art">{(key==='competitivetiers'?['rank21','rank27','rank24']:[key]).map(file=><img key={file} alt="" src={'/collection-art/'+file+'.webp'}/>)}</div>
+   <div className="exhibit-label"><strong>{collections[key]}</strong><span aria-hidden="true">↗</span></div>
+  </Link>)}
+ </div></section>
+}
 function Gallery({images}){
  return <div className="media-gallery">{images.filter(x=>x[1]).map(([name,url])=><figure key={name}><AtlasImage src={url} alt={name}/><figcaption>{name}</figcaption></figure>)}</div>
 }
