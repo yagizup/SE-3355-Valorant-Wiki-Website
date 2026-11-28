@@ -17,7 +17,7 @@ function Viewer({title,images,type}){
  const media=images.filter(([,url])=>url)
  const chosen=media[index]||media[0]
  if(!chosen)return null
- return <section className={'viewer viewer-'+type}><h2>{title}</h2><div className="choices">{media.map(([name,url],i)=><button key={url+i} aria-pressed={chosen===media[i]} onClick={()=>select(i)}>{name}</button>)}</div><figure><AtlasImage src={chosen[1]} alt={chosen[0]}/></figure></section>
+ return <section className={'viewer viewer-'+type}><h2>{title}</h2><div className="choices">{media.map(([name,url],i)=><button key={url+i} aria-pressed={chosen===media[i]} onClick={()=>select(i)}>{name}</button>)}</div><figure><AtlasImage retainPrevious src={chosen[1]} alt={chosen[0]}/></figure>{media.length>1&&<div className="gallery-nav"><button aria-label={label('Önceki görsel','Previous image')} onClick={()=>select((index+media.length-1)%media.length)}>←</button><span aria-live="polite">{index+1} / {media.length} · {chosen[0]}</span><button aria-label={label('Sonraki görsel','Next image')} onClick={()=>select((index+1)%media.length)}>→</button></div>}</section>
 }
 function Ranks({tiers}){
  const groups=[...new Set(tiers.map(r=>r.divisionName))]

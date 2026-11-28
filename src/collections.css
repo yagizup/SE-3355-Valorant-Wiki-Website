@@ -7,3 +7,11 @@
 .rank-sheet>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:8px;margin-top:14px;animation:rank-enter .35s both}.rank-sheet figure{background:#21383b;color:#fff9e9;padding:12px;border-bottom:3px solid var(--rank-color);text-align:center}.rank-sheet img{display:block;margin:auto;width:60px;height:60px;object-fit:contain}.rank-sheet figcaption{font-size:13px;margin-top:5px}@keyframes rank-enter{from{opacity:.5;translate:0 5px}}
 @media(max-width:600px){.collection-links .collection-cover{min-height:145px;padding:12px}.collection-cover strong{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.collection-cover:hover img,.collection-cover:focus-visible img{scale:1}.rank-sheet>div{animation:none}}
+.collectible-list .entry{height:auto;min-height:0;display:grid;grid-template-columns:1fr auto;grid-template-rows:clamp(140px,15vw,210px) auto;align-content:start;clip-path:none;background:#e6e6da;color:#183534;border-bottom:2px solid #afbab1}
+.collectible-list .entry img{position:static;grid-column:1/-1;z-index:auto;height:100%;background:#284747;object-fit:contain;padding:14px}
+.collectible-list .entry.bundles img,.collectible-list .entry.playercards img{object-fit:cover;padding:0}
+.collectible-list .entry:after{display:none}.collectible-list .entry strong{position:static;align-self:center;overflow-wrap:anywhere;padding:12px;font-size:clamp(18px,1.7vw,24px);line-height:1.08}
+.record-arrow{align-self:center;padding:8px;color:#42605b;transition:translate .25s}.collectible-list .entry:is(:hover,:focus-visible){border-color:#cf644d}.collectible-list .entry:is(:hover,:focus-visible) .record-arrow{translate:2px -2px}
+.viewer figure{grid-template:100% / 100%;overflow:hidden}.viewer figure img{grid-area:1/1}.viewer figure:has(.atlas-image[data-ready=true]) .atlas-previous{animation:previous-recede .9s both}
+.gallery-nav{display:flex;align-items:center;justify-content:space-between;background:#172f30;color:#f8f2df;padding:4px 8px;font-size:13px}.gallery-nav button{width:44px;height:44px;font-size:20px}.gallery-nav button:is(:hover,:focus-visible){background:#345453}
+@media(prefers-reduced-motion:reduce){.collectible-list .entry:is(:hover,:focus-visible) .record-arrow{translate:none}.viewer figure .atlas-previous{visibility:hidden}}
