@@ -1,6 +1,6 @@
 # SE 3355 Valorant Wiki Website
 
-[Live site](https://www.se3355.grookly.com/)
+[Canlı site](https://www.se3355.grookly.com/)
 
 A responsive Turkish and English Valorant field guide built with React, Tailwind CSS, React Router and Vite. Explore agents, weapons and maps, compare entries and save favorites locally.
 
