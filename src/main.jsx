@@ -15,7 +15,7 @@ import '@fontsource/barlow-condensed/700.css'
 import '@fontsource/inter/400.css'
 import './style.css'
 const keys=Object.keys(sections)
-const art=(x,t)=>t==='maps'?x.splash:t==='agents'?x.bustPortrait:x.displayIcon
+const art=(x,t)=>t==='maps'?x.splash:t==='agents'?x.bustPortrait:t==='playercards'?x.wideArt||x.displayIcon:x.displayIcon
 function Header(){return <header onPointerOver={warmLink} onFocusCapture={warmLink} onTouchStart={warmLink}><Link className="brand" to="/"><i>◈</i> PROTOCOL ATLAS</Link><nav><NavLink end to="/">{t("Genel bakış")}</NavLink>{keys.slice(0,3).map(k=><NavLink key={k} to={'/'+k}>{sections[k]}</NavLink>)}<NavLink to="/collections">{label("Koleksiyonlar","Collections")}</NavLink><NavLink to="/compare">{t("Karşılaştır")}</NavLink><NavLink to="/favorites">{t("Favoriler")}</NavLink><button className="lang-switch" aria-label={locale==="tr-TR"?"Switch to English":"Türkçeye geç"} onClick={()=>{localStorage.setItem("atlas-language",locale==="tr-TR"?"en-US":"tr-TR");window.location.reload()}}>{locale==="tr-TR"?"EN":"TR"}</button></nav></header>}
 function Catalog(){const {type,id}=useParams();const {rows,error,offline,retry}=useCollection(type);const location=useLocation()
  const saved=listVisit(location)
