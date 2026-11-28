@@ -1,3 +1,4 @@
+import {Extras} from './Collections'
 import {locale,t} from './language'
 import AtlasImage from './AtlasImage'
 import React, {useRef,useState} from 'react'
@@ -52,6 +53,6 @@ export default function Detail({item,type,rows}){
  const next=rows[(rows.indexOf(item)+1)%rows.length]
  return <div className="dossier"><div className="spread"><div data-record={item.uuid} ref={stage} onPointerMove={tilt} onPointerLeave={()=>{stage.current.style.removeProperty('--angle');stage.current.style.removeProperty('--lift')}} className={'showcase '+type} style={{'--tint':agent&&item.backgroundGradientColors?.length?'#'+item.backgroundGradientColors[1]:'#49615e'}}>
  <SaveButton record={{uuid:item.uuid,type,name:item.displayName,image:agent?item.bustPortrait:image}}/><div className="orbit"/><AtlasImage className="subject" src={image} alt={item.displayName}/><div className="caption"><span>{sections[type]} {subtitle&&' / '+subtitle}</span><h1>{item.displayName}</h1></div></div>
- <div className="reading">{!map&&<Link className="compare-link" to={'/compare?type='+type+'&a='+item.uuid}>{agent?t('Başka bir ajanla karşılaştır'):t('Ayrıntılı silah karşılaştırması')} ↗</Link>}{item.description&&<p className="bio">{item.description}</p>}{map&&item.tacticalDescription&&<p className="bio">{item.tacticalDescription}</p>}{agent?<Agent item={item}/>:map?<MapPlan item={item}/>:<Weapon item={item} rows={rows}/>}</div></div>
+ <div className="reading">{(agent||type==="weapons")&&<Link className="compare-link" to={'/compare?type='+type+'&a='+item.uuid}>{agent?t('Başka bir ajanla karşılaştır'):t('Ayrıntılı silah karşılaştırması')} ↗</Link>}{item.description&&<p className="bio">{item.description}</p>}{map&&item.tacticalDescription&&<p className="bio">{item.tacticalDescription}</p>}{agent?<Agent item={item}/>:map?<MapPlan item={item}/>:type==="weapons"?<Weapon item={item} rows={rows}/>:null}<Extras key={item.uuid} item={item} type={type}/></div></div>
  <Link className="next" state={location.state?.listKey?{listKey:location.state.listKey}:null} to={'/'+type+'/'+next.uuid}><span>{t("Sonraki kayıt")}</span><strong>{next.displayName} ↗</strong></Link></div>
 }

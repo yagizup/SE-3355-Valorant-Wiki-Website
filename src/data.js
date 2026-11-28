@@ -1,6 +1,7 @@
 import {locale,t} from './language'
 import {useEffect,useState} from 'react'
-export const sections={agents:t('Ajanlar'),weapons:t('Silahlar'),maps:t('Haritalar')}
+import {collections,label} from './Collections'
+export const sections={agents:t('Ajanlar'),weapons:t('Silahlar'),maps:t('Haritalar'),...collections}
 const cache=new Map()
 const pending=new Map()
 
@@ -15,7 +16,8 @@ async function fetchCollection(type){
  try{data=await read('https://valorant-api.com/v1/'+type+'?language='+locale)}
  catch{data=await read('/'+type+(locale==='en-US'?'-en':'')+'.json');offline=true}
  const rows=data.filter(item=>type!=='agents'||item.isPlayableCharacter)
- const result={type,rows,offline}
+ const records=type==='competitivetiers'?rows.map(x=>({...x,displayName:label('Kademe seti ','Tier set ')+(x.assetObjectName.match(/Episode(\d+)/)?.[1]||x.assetObjectName),displayIcon:x.tiers.at(-1)?.largeIcon})):rows
+ const result={type,rows:records,offline}
  cache.set(type,result)
  return result
 }
