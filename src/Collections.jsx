@@ -1,3 +1,4 @@
+import {coverArt} from './coverArt'
 import React,{useState} from 'react'
 import {Link} from 'react-router-dom'
 import {locale} from './language'
@@ -11,7 +12,7 @@ const coverOrder=['playercards','bundles','buddies','sprays','competitivetiers']
 export function CollectionLinks(){
  return <section className="collection-links exhibition"><h2>{label('Koleksiyonlar','Collections')}<em>.</em></h2><div className="exhibits">
   {coverOrder.map(key=><Link className={'exhibit '+key} key={key} to={'/'+key}>
-   <div className="exhibit-art">{(key==='competitivetiers'?['rank21','rank27','rank24']:[key]).map(file=><img key={file} alt="" src={'/collection-art/'+file+'.webp'}/>)}</div>
+   <div className="exhibit-art">{(key==='competitivetiers'?['rank21','rank27','rank24']:[key]).map(file=><img key={file} alt="" src={coverArt(file)}/>)}</div>
    <div className="exhibit-label"><strong>{collections[key]}</strong><span aria-hidden="true">↗</span></div>
   </Link>)}
  </div></section>
